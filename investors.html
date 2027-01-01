@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Учебные тренажёры ЛокоПульса, игра «Одна смена», ролик из кабины 2ЭС10 и предложение для инвесторов и учебных центров.">
+  <title>Инвесторам и партнёрам · ЛокоПульс</title>
+  <style>
+    :root{--ink:#082334;--night:#071f2f;--sea:#006855;--mint:#68ebc9;--soft:#edf4f3;--copy:#415967;--line:#ccdbde;--paper:#fcfdfc;--yellow:#ffc765}
+    *{box-sizing:border-box}
+    body,h1,h2,h3,p,figure,ol,dl,dd{margin:0}
+    body{font:17px/1.53 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+    img,svg,video{display:block;max-width:100%;height:auto}
+    svg{flex:none}
+    button,a{font:inherit;color:inherit;cursor:pointer}
+    a{text-decoration:none}
+    button{border:0;padding:0;background:none;text-align:left}
+    a:hover,button:hover{text-decoration:underline;text-underline-offset:5px}
+    :focus-visible{outline:3px solid #e57920;outline-offset:5px}
+    [hidden]{display:none!important}
+    .wrap{width:min(1200px,89%);margin:auto}
+    .bar,.brand,nav,.actions,.btn,.txt,footer .wrap,figcaption,.eyebrow,.chapters button,.rail{display:flex;align-items:center}
+    .bar,footer .wrap,figcaption,.rail{justify-content:space-between}
+    header,footer,.pilot,.hero{background:var(--night);color:white}
+    .bar{min-height:76px;gap:24px}
+    .brand{gap:10px;font-size:24px;letter-spacing:-.8px;font-weight:720}
+    nav{gap:clamp(20px,3vw,48px);font-size:15px;font-weight:550}
+    nav a:hover,footer a:hover,.hero .txt:hover{color:var(--mint)}
+    .btn,.txt{display:inline-flex;font-weight:650;font-size:16px;line-height:1.25;gap:10px;justify-content:center;min-height:48px}
+    .btn{padding:14px 22px;border-radius:8px;color:var(--ink);background:var(--mint)}
+    .btn:hover{background:#96fbde;text-decoration:none}
+    .bar .txt{font-size:15px;color:var(--mint)}
+    .txt{color:var(--sea)}
+    .hero .txt,.pilot .txt{color:white}
+    .actions{gap:12px 26px;flex-wrap:wrap}
+    .hero{position:relative;isolation:isolate;overflow:hidden;background:#032636}
+    .hero::before,.hero::after{content:"";position:absolute;inset:0;z-index:-1}
+    .hero::before{background:url("ural.webp") 48% center/cover no-repeat}
+    .hero::after{background:linear-gradient(90deg,rgba(3,30,45,.96),rgba(4,33,49,.75) 31%,rgba(4,33,49,.05) 57%,transparent 80%)}
+    .hero .wrap{padding-block:clamp(58px,5.4vw,92px) clamp(65px,6.1vw,106px)}
+    .eyebrow{gap:10px;color:var(--sea);font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;line-height:1.35}
+    .eyebrow::before{content:"";width:27px;height:2px;flex:none;background:currentColor}
+    .hero .eyebrow,.pilot .eyebrow{color:var(--mint)}
+    h1,h2,h3{font-weight:700;text-wrap:balance}
+    h1{font-size:clamp(58px,6.2vw,96px);letter-spacing:-.052em;line-height:1;margin:24px 0}
+    h2{font-size:clamp(35px,3.55vw,56px);line-height:1.06;letter-spacing:-.042em;margin:15px 0 20px}
+    h3{font-size:22px;line-height:1.23;letter-spacing:-.02em}
+    p{color:var(--copy);text-wrap:pretty}
+    .hero p{max-width:min(465px,44%);font-size:clamp(18px,1.4vw,22px);line-height:1.45;color:#f0f7fa;margin-bottom:32px}
+    .hero .btn span{font-variant-numeric:tabular-nums;font-weight:500;opacity:.8;padding-left:9px;border-left:1px solid #08233455}
+    section{padding-block:clamp(56px,6.1vw,96px)}
+    .split{display:grid;grid-template-columns:1.42fr 1fr;align-items:center;gap:clamp(36px,5vw,84px)}
+    .player{position:relative;isolation:isolate;background:#101b22;overflow:hidden;border-radius:12px;aspect-ratio:16/9}
+    video{width:100%;height:100%;object-fit:contain}
+    .launch{position:absolute;display:grid;place-items:center;inset:0;background:linear-gradient(0deg,#071f2f38,transparent)}
+    .launch svg{background:var(--yellow);padding:21px;border-radius:50%;box-shadow:0 3px 30px #0005;transition:transform .18s ease-out}
+    .launch:hover svg{transform:scale(1.07)}
+    .launch:focus-visible{outline-offset:-5px}
+    figcaption{font-size:14px;color:var(--copy);margin-top:14px;gap:8px;flex-wrap:wrap}
+    figcaption a{color:var(--sea);font-weight:650}
+    .chapters{margin-top:24px;border-block:1px solid var(--line)}
+    .chapters button{width:100%;min-height:48px;font-weight:600;gap:16px;font-size:16px}
+    .chapters button+button{border-top:1px solid var(--line)}
+    .chapters button::after{content:"▶";font-size:12px;color:var(--sea);margin-left:auto}
+    .chapters span{font:600 14px/1.2 Consolas,monospace;color:var(--sea)}
+    .chapters button[aria-current]{color:var(--sea);background:#e2f6ef}
+    .practice{background:var(--soft)}
+    .practice .split{grid-template-columns:1fr 1.18fr}
+    .sample{display:block;border-radius:12px;overflow:hidden;box-shadow:0 12px 28px #08233418}
+    .sample img{width:100%}
+    dl{margin:22px 0 12px}
+    dt{font-weight:700;margin:14px 0 2px}
+    dd{font-size:16px;color:var(--copy)}
+    .rail{align-items:flex-end;gap:24px}
+    .rail h2{margin-bottom:0}
+    .rail p{max-width:39ch}
+    ol{display:grid;list-style:none;padding:0;margin-top:40px;grid-template-columns:repeat(3,1fr)}
+    li{padding:26px 26px 0 0;border-top:2px solid var(--line);position:relative}
+    li:last-child{padding-right:0}
+    li::before{content:"";position:absolute;left:0;top:-9px;display:block;width:12px;height:12px;background:var(--paper);border:2px solid var(--sea);border-radius:50%}
+    li:first-child::before{background:var(--sea)}
+    li span{font-weight:700;color:var(--sea);font-size:14px}
+    li h3{margin:8px 0 12px}
+    li p,.financing p{font-size:16px}
+    .pilot .split{align-items:start;grid-template-columns:1.2fr 1fr}
+    .pilot p,footer{color:#c6d9e1}
+    .pilot .actions{margin-top:28px}
+    .pilot .note{font-size:14px;margin-top:16px;max-width:64ch}
+    .financing{border-left:1px solid #355060;padding-left:clamp(26px,4.2vw,72px)}
+    .financing h3{font-size:20px;margin-bottom:10px}
+    .financing p+h3{margin-top:26px}
+    footer .wrap{border-top:1px solid #355060;gap:16px;flex-wrap:wrap;padding-block:24px;font-size:14px}
+    footer a{font-weight:650;color:white}
+    @media(min-width:1900px){.hero::before{background-size:1900px auto;mask-image:linear-gradient(to right,transparent,black 23%,black 79%,transparent)}}
+    @media(max-width:1040px){
+      .wrap{width:91%}.hero .wrap{padding-block:56px}.hero::before{background-position:45% center}
+      .split,.practice .split{grid-template-columns:1.14fr 1fr;gap:32px}
+      .hero p{max-width:46%}.hero .actions{gap:16px}.actions .btn,.actions .txt{font-size:15px}
+      nav{gap:18px}.bar{gap:16px}nav a,.bar .txt{font-size:14px}
+      .rail{align-items:start;flex-direction:column;gap:14px}.rail p{max-width:64ch}
+    }
+    @media(max-width:850px){
+      nav{display:none}.bar{min-height:66px}.hero .actions{flex-direction:column;align-items:start;gap:6px}
+      .hero::before{background-position:46% center}.hero::after{background:linear-gradient(90deg,#021f30f5,#052434bd 32%,transparent 65%)}
+      .split,.practice .split,.pilot .split{grid-template-columns:1fr;gap:28px}
+      .game figure{grid-row:2}.game .wrap,.practice .wrap{max-width:680px}
+      .financing{border-left:0;border-top:1px solid #355060;padding:26px 0 0}
+      ol{grid-template-columns:1fr;margin-top:30px}
+      li,li:last-child{border-top:0;border-left:2px solid var(--line);padding:0 0 28px 26px}
+      li:last-child{padding-bottom:0;border-color:transparent}
+      li::before{top:6px;left:-9px}
+    }
+    @media(max-width:650px){
+      .wrap{width:89%}.brand{font-size:20px;gap:6px}.brand svg{width:32px}
+      .bar{min-height:62px;gap:8px}.bar .txt{font-size:13px;gap:5px}
+      .hero{display:flex;flex-direction:column;background:#062738}
+      .hero .wrap{padding-block:38px 0}
+      .hero::before{position:relative;order:2;aspect-ratio:1.65;margin-top:-6px;background-position:92% bottom;background-size:cover}
+      .hero::after{inset:auto 0 0;aspect-ratio:1.65;background:linear-gradient(#062738,transparent 35%);pointer-events:none}
+      .hero p{max-width:29em;margin-bottom:22px;font-size:17px}
+      .hero .actions{flex-direction:row;gap:4px 16px;align-items:center}
+      .actions .btn{padding-inline:15px}.hero .btn span{display:none}
+      .actions .btn,.actions .txt{font-size:14px}
+      h1{font-size:clamp(46px,12.4vw,64px);margin:18px 0}
+      h2{font-size:35px}h3{font-size:21px}
+      .eyebrow{font-size:11px}.eyebrow::before{width:20px}
+      body{font-size:16px}section{padding-block:42px}
+      .launch svg{width:54px;padding:15px}figcaption{font-size:13px}
+      .chapters button{font-size:15px;gap:12px}
+      .pilot .actions{gap:6px 16px}.financing p{font-size:15px}
+    }
+    @media(prefers-reduced-motion:reduce){.launch svg{transition:none}}
+    @media print{
+      header,footer,.hero::before,.hero::after,.actions,.chapters,.launch,.sample,figcaption{display:none!important}
+      body,li p,.financing p{font-size:11pt}
+      .hero,.pilot,.pilot p,.hero p,.eyebrow,.hero .eyebrow,.pilot .eyebrow{background:white;color:black}
+      .hero p{max-width:none}.wrap{width:100%}.hero .wrap,section{padding:12pt 0}
+      .split,.practice .split,.pilot .split{display:block}figure{max-width:55%;margin-bottom:12pt}
+      h1,h2{font-size:22pt;margin:6pt 0}h1 br{display:none}h3{font-size:14pt}
+      .financing{border:0;padding:0;margin-top:12pt}section,li{break-inside:avoid}
+    }
+  </style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="ЛокоПульс, в начало">
+      <svg width="43" height="32" viewBox="0 0 43 32" aria-hidden="true"><path d="M1 22H9L16 5L24 27L30 12L33 18H42" stroke="#68ebc9" stroke-width="4" fill="none" stroke-linejoin="round"/></svg>ЛокоПульс
+    </a>
+    <nav aria-label="Разделы презентации">
+      <a href="#game">Одна смена</a>
+      <a href="#practice">Тренажёры</a>
+      <a href="#plan">План развития</a>
+    </nav>
+    <a class="txt" href="#pilot">Обсудить пилот <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Инвесторам и партнёрам</div>
+      <h1>Один поезд. <br>Две роли.</h1>
+      <p>ЛокоПульс объединяет учебные тренажёры и игру, где машинист и помощник вместе ведут поезд и разбирают ошибки.</p>
+      <div class="actions">
+        <a class="btn" href="#film" id="watch"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1L13 8L1 15Z" fill="currentColor"/></svg>Смотреть ролик <span>0:40</span></a>
+        <a class="txt" href="index.html">Пройти демоурок <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+  <section class="game" id="game" aria-labelledby="game-title">
+    <div class="wrap split">
+      <figure id="film">
+        <div class="player">
+          <video controls playsinline preload="none" poster="shift.jpg" src="shift.mp4" width="1920" height="1080" aria-label="Одна смена. Запись игры без звука" aria-describedby="episode" tabindex="0">
+            <a href="shift.mp4">Открыть MP4</a>
+          </video>
+          <button type="button" class="launch" hidden aria-label="Воспроизвести игровую запись">
+            <svg width="76" height="76" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3L29 16L7 29Z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <figcaption><span>Версия 0.1 · 40 секунд · без звука</span><a download href="shift.mp4">Скачать MP4 ↓</a></figcaption>
+        <p id="fallback" hidden role="status">Не удалось запустить видео. Откройте файл shift.mp4 из распакованной папки.</p>
+      </figure>
+      <div>
+        <div class="eyebrow">Игра для двоих</div>
+        <h2 id="game-title">Одна смена</h2>
+        <p id="episode">На разгоне у электровоза 2ЭС10 пропадает тяга. Помощник сравнивает две секции и передаёт наблюдения машинисту. Вместе они проверяют свою версию в игровой задаче и завершают рейс.</p>
+        <div class="chapters" hidden role="group" aria-label="Перейти к эпизоду">
+          <button type="button" data-time="4.8"><span>00:05</span> Тяга пропала</button>
+          <button type="button" data-time="13.6"><span>00:14</span> Проверка секций</button>
+          <button type="button" data-time="19.6"><span>00:20</span> Доклад помощника</button>
+          <button type="button" data-time="31.2"><span>00:31</span> Контрольный рейс</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="practice" id="practice" aria-labelledby="practice-title">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Онлайн-тренажёры · в разработке</div>
+        <h2 id="practice-title">Что повторить до занятия?</h2>
+        <p>Студент проходит короткое упражнение с телефона. Инструктор видит, где возникла ошибка, и выбирает пример для разбора.</p>
+        <dl>
+          <dt>В открытом демоуроке</dt>
+          <dd>Три вопроса по графику скорости, пояснения и итог для инструктора на том же экране. Попытка хранится только до перезагрузки.</dd>
+          <dt>В локальной версии</dt>
+          <dd>Турнир по ПТЭ, 3D-модель оборудования ВЛ11, сборка цепей и видео с вопросами. В студии ведущий проводит опросы с телефонов по Wi-Fi.</dd>
+        </dl>
+        <a class="txt" href="index.html">Попробовать урок без регистрации <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="sample" href="index.html" aria-label="Открыть демоурок «График скорости»">
+        <img src="preview.png" width="1280" height="879" alt="Вопрос о скорости поезда на отметке 4 минуты">
+      </a>
+    </div>
+  </section>
+  <section id="plan" aria-labelledby="plan-title">
+    <div class="wrap">
+      <div class="rail">
+        <div><div class="eyebrow">План развития</div><h2 id="plan-title">От двух игроков до группы</h2></div>
+        <p>Сейчас ищем бригады для сетевой проверки и учебную группу для пилота.</p>
+      </div>
+      <ol>
+        <li><span>01 / Прототип 0.2.1</span><h3>Рейс на 6,4 км</h3><p>Два пульта, девять светофоров и пять отметок графика. В локальных тестах проверили обмен докладами и общий счёт бригады.</p></li>
+        <li><span>02 / Ближайшая проверка</span><h3>Игра из разных сетей</h3><p>Пригласим две пары пройти рейс через разных провайдеров. Проверим вход по коду, восстановление связи и разбор после финиша.</p></li>
+        <li><span>03 / После проверки</span><h3>Занятие с инструктором</h3><p>Планируем закрытые комнаты, голосовую связь и онлайн-чемпионаты. В перспективе — другие серии локомотивов, 3D-кабина и выпуск игры в Steam.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="pilot" id="pilot" aria-labelledby="pilot-title">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Предложение партнёрам</div>
+        <h2 id="pilot-title">Одна группа. Две недели.</h2>
+        <p>Ищем колледж или учебный центр с инструктором. Дадим группе два разных графика с интервалом в неделю. Сравним точность ответов, число завершённых попыток и время подготовки разбора.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/Maksimator2121/lokopuls-demo/issues/new?title=Партнёрство" rel="noreferrer">Обсудить в GitHub <span aria-hidden="true">↗</span></a>
+          <a class="txt" download href="pilot.txt">Скачать план пилота ↓</a>
+        </div>
+        <p class="note">Обсуждение открытое. Укажите формат участия без личных контактов, данных работников и служебных материалов.</p>
+      </div>
+      <div class="financing">
+        <h3>Что предлагаем инвестору</h3>
+        <p>Профинансировать следующий этап по согласованной смете. Нужны методист, защищённый доступ и тестирование на телефонах. По итогам предоставим обезличенный отчёт и решение о расширении пилота.</p>
+        <h3>Как проверим спрос</h3>
+        <p>Обсудим с учебным центром оплату пилота и годовой доступ для группы. Для отдельных слушателей проверим интерес к платным курсам и разборам. Условия и цены пока открыты.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>ЛокоПульс · независимый учебный проект. Все задания в демо вымышлены.</span><a href="https://github.com/Maksimator2121/lokopuls-demo" rel="noreferrer">Проект на GitHub ↗</a></div></footer>
+<script>
+  const video = document.querySelector('video');
+  const cover = document.querySelector('.launch');
+  const chapters = document.querySelector('.chapters');
+  const buttons = [...chapters.querySelectorAll('button')];
+  const fallback = document.querySelector('#fallback');
+  function reveal() {
+    cover.hidden = true;
+    video.controls = true;
+  }
+  function showError(){
+    reveal();
+    fallback.hidden = false;
+  }
+  function playFrom(seconds) {
+    reveal();
+    video.scrollIntoView({block: 'center'});
+    video.focus({preventScroll:true});
+    video.currentTime = seconds;
+    video.play().catch(error => {
+      if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') showError();
+    });
+  }
+  video.addEventListener('error',showError);
+  video.addEventListener('playing',()=>{fallback.hidden = true; reveal()});
+  video.addEventListener('timeupdate',()=>{
+    const active = buttons.filter(button=>video.currentTime >= Number(button.dataset.time)).pop();
+    buttons.forEach(button=>{
+      if(button===active && !video.ended) button.setAttribute('aria-current','true');
+      else button.removeAttribute('aria-current');
+    });
+  });
+  document.querySelector('#watch').addEventListener('click',event=>{
+    event.preventDefault();
+    playFrom(0);
+  });
+  cover.addEventListener('click',()=>playFrom(0));
+  buttons.forEach(button=>button.addEventListener('click',()=>playFrom(Number(button.dataset.time))));
+  if (!video.error) {
+    cover.hidden = false;
+    chapters.hidden = false;
+    video.controls = false;
+  } else showError();
+</script>
+</body>
+</html>
