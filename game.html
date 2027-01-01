@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071e2b">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; connect-src https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'">
+<title>Одна смена · Рейс № 2407 · ЛокоПульс</title>
+<meta name="description" content="Проведите игровой поезд от Сосновой до Горной. Один игрок или бригада из двух друзей.">
+<meta property="og:image" content="https://maksimator2121.github.io/lokopuls-demo/shift.jpg">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#071e2b;--pane:#0e2e3e;--line:#315261;--mint:#69ebc7;--dim:#b3cbd6;--amber:#ffce72;--red:#ff917e}
+body{margin:0;font:16px/1.4 "Segoe UI",Arial,sans-serif;background:var(--bg);color:#fff;padding:max(0px,env(safe-area-inset-top)) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,p,ol{margin:0}button,input,a{font:inherit;color:inherit;touch-action:manipulation}
+button,a{cursor:pointer}a{text-decoration:none}a:hover{text-decoration:underline}
+button,input{border-radius:10px;border:1px solid #456574;background:#163949;min-height:48px;width:100%;padding:11px 15px;font-weight:650;font-size:16px;text-align:center}
+button:hover:enabled{border-color:var(--mint)}button:active:enabled{transform:translateY(1px)}button:disabled{opacity:.57;cursor:default}
+.primary{color:#082334;background:var(--mint);border-color:transparent}.gold{background:var(--amber);color:#102532;border-color:transparent}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}[hidden]{display:none!important}
+.shell{width:min(94%,1152px);margin:auto}
+header,.brand,.controls,.line,.stage,.hud,.meter,.cmd,.twins,.row,.station{display:flex;align-items:center}
+header,.line,.hud,.row,.meter,.station{justify-content:space-between}
+header{height:69px;gap:14px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.brand{font-size:21px;letter-spacing:-.7px;font-weight:750;gap:8px;min-height:44px}
+.brand svg{width:37px}.small{font-size:14px;color:var(--dim)}.exit{width:auto;border:none;background:none;padding:0 3px;color:var(--mint);font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(330px,1fr);gap:24px;align-items:start}
+section,aside{min-width:0}
+.view{position:relative;isolation:isolate;border-radius:17px;overflow:hidden;background:#192934;border:1px solid #294855}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1.75}
+.hud{position:absolute;inset:12px 12px auto;pointer-events:none;gap:6px;align-items:flex-start}
+.glass{border-radius:8px;background:#071e2bef;color:white;font-size:14px;letter-spacing:.01em;font-weight:650;padding:7px 10px;display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.glass.light{color:#ffda8b}
+#aspect{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 7px currentColor}
+#hold{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.map{margin:18px 4px 0}.track{height:4px;background:#345461;margin:15px 4px 7px;position:relative;border-radius:4px}
+.track b{height:100%;width:0;display:block;background:var(--mint)}
+.track i{position:absolute;top:-3px;border-radius:50%;background:#c9dce1;width:10px;height:10px;transform:translateX(-50%)}.track .past{background:var(--mint)}
+#train{width:14px;height:14px;top:-5px;border:3px solid var(--bg);background:var(--amber);box-shadow:0 0 0 2px var(--amber)}
+.station{font-size:13px;color:var(--dim)}.station span:nth-child(2){margin-right:1%}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--mint)}
+h1{font-size:clamp(34px,4vw,48px);letter-spacing:-.05em;line-height:1.05;margin:6px 0 8px}h2{font-size:26px;letter-spacing:-.03em;line-height:1.15;margin:6px 0}
+p{color:#c6dbe2;text-wrap:pretty}strong{font-weight:680}
+.panel{padding:24px;background:var(--pane);border:1px solid var(--line);border-radius:17px}
+.actions{display:grid;gap:10px;margin-top:18px}.twins,.cmd{gap:9px}.twins>*{flex:1;min-width:0}
+#code{background:#071d2b;font-variant-numeric:tabular-nums;letter-spacing:.08em;text-align:left}.twins #code{flex:1.6}
+label{color:var(--dim);font-size:14px;font-weight:600;display:block}
+#roomCode{font-size:clamp(22px,6.6vw,32px);font-weight:700;font-variant-numeric:tabular-nums;display:block;letter-spacing:.04em;margin:10px 0;color:var(--amber)}
+#inviteURL{font-size:14px;background:var(--bg);color:var(--dim);text-align:left;font-weight:400}
+.note,details{font-size:13px;color:var(--dim);margin-top:14px}summary{cursor:pointer;min-height:34px;padding:7px 0}
+details p{margin:7px 0}#status{margin-top:10px;color:var(--amber);font-size:14px}#status:empty{margin:0}
+#dash .line{margin-bottom:12px;gap:8px}
+.controls{gap:6px}.controls button{font-size:14px;padding:6px 10px;min-height:44px;white-space:nowrap}
+#role{color:var(--mint);font-weight:700}
+.meter{align-items:flex-end;gap:12px;font-variant-numeric:tabular-nums}
+.meter strong{font-size:clamp(32px,3.8vw,50px);line-height:1;display:block;letter-spacing:-.04em}
+.meter span{font-size:13px;color:var(--dim)}.meter>div:last-child{text-align:right}
+#speed.over{color:var(--red)}#target{color:var(--mint)}#limit{color:var(--amber)}
+.gauge{width:100%;height:6px;border-radius:4px;background:#345465;margin:12px 0;position:relative}
+.gauge b,.gauge i{display:block;position:absolute}.gauge b{height:100%;background:var(--mint);border-radius:4px}
+.gauge i{background:var(--amber);height:12px;top:-3px;width:3px}
+#driver{margin-top:14px}#auto[aria-pressed=true]{color:var(--mint);border-color:#449c8e;background:#123d42}
+#auto{font-size:15px}
+.cmd{margin:8px 0}.cmd button{padding:8px 5px;font-size:15px}
+#slower{color:#ffb5a9}#faster{color:var(--mint)}
+#message{font-size:16px;min-height:46px;color:#fff;font-weight:600;display:flex;align-items:center;margin-top:5px}
+.callout{padding-top:14px;border-top:1px solid var(--line);margin-top:12px}
+#report{margin-top:5px;font-size:15px;min-height:46px}
+#ack{color:var(--mint);font-size:14px;overflow-wrap:anywhere;margin-top:6px}
+#score{font-size:46px;line-height:1.2;color:var(--mint);letter-spacing:-.04em}
+#breakdown{padding:0;list-style:none}#breakdown .row{border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+#resultText{margin:8px 0}
+footer{padding:20px 0;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;color:#9ebbc8;font-size:13px}
+footer a{color:var(--mint)}
+@media(max-width:910px){
+ main{grid-template-columns:minmax(0,1.4fr) minmax(308px,1fr);gap:14px}.panel{padding:16px}
+}
+@media(max-width:740px){
+ .shell{width:min(94%,554px)}header{height:52px;margin-bottom:10px}.brand{font-size:19px}.brand svg{width:31px}
+ main{display:block}.view{border-radius:12px}canvas{aspect-ratio:1.85;max-height:34vh}
+ .hud{inset:7px 8px auto}.glass{font-size:12px;padding:5px 8px}
+ .map{margin:11px 4px 14px}.track{margin-top:9px}.map .small,.station{font-size:12px}
+ .panel{border-radius:14px;padding:16px}
+ .actions{gap:8px;margin-top:13px}
+ h1{font-size:32px}h2{font-size:23px}
+ p{font-size:15px}
+ .active header{margin-bottom:7px;height:46px}.active .map{margin-bottom:10px}
+ #dash .line{margin-bottom:6px}.gauge{margin:9px 0}
+ .callout{margin-top:10px;padding-top:10px}
+ .meter strong{font-size:33px}#message{font-size:15px;min-height:33px;margin-block:3px}
+ .cmd{margin:6px 0}#driver{margin-top:8px}
+ button,input{min-height:46px;padding:9px 10px}
+ #dash{padding:12px 15px}#dash details{margin-top:6px}
+ #dash .note{margin-top:6px}
+}
+@media(max-width:370px),(max-width:740px) and (max-height:710px){
+ .active canvas{max-height:25vh}.active .map .station{display:none}.active .track{margin-top:7px}
+ .active .map{margin:8px 5px}.active #dash{padding:8px 12px}.active .meter strong{font-size:28px}
+ .brand{font-size:17px} .controls button{font-size:13px}.twins button{font-size:14px}.twins #code{font-size:15px;letter-spacing:0}
+}
+@media(orientation:landscape) and (max-height:530px) and (min-width:620px){
+ main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr)}
+ header{height:46px;margin:0} .panel,#dash{padding:10px}
+ .map{margin:10px 3px} .active canvas{max-height:65vh}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+<a href="index.html" class="brand"><svg viewBox="0 0 43 32" aria-hidden="true"><path d="M1 22H9L16 5L24 27L30 12L33 18H42" stroke="#68ebc9" stroke-width="4" fill="none" stroke-linejoin="round"/></svg>ЛокоПульс</a>
+<span class="small" id="service">№ 2407</span>
+<button class="exit" id="exit" hidden>В меню</button>
+</header>
+<main>
+<section aria-label="Вид из кабины">
+<div class="view">
+<canvas width="800" height="440" id="scene" aria-label="Игровой перегон от Сосновой до Горной"></canvas>
+<div class="hud"><span class="glass" id="clock">07:40:00</span><span class="glass light" id="signal"><i id="aspect"></i><span id="lamp"></span></span></div>
+<span id="hold" class="glass" hidden></span>
+</div>
+<div class="map">
+<div class="row small"><span><span id="metres">0</span> м из 6 400</span><span>По графику 07:48</span></div>
+<div class="track" aria-hidden="true"><b id="track"></b><i style="left:0%"></i><i style="left:25%"></i><i style="left:51.56%"></i><i style="left:79.68%"></i><i style="left:100%"></i><i id="train"></i></div>
+<div class="station"><span>Сосновая</span><span>Разъезд</span><span>Горная</span></div>
+</div>
+</section>
+<aside>
+<section class="panel" id="menu">
+<div class="eyebrow">Сосновая → Горная · 6,4 км</div>
+<h1>Одна смена</h1>
+<p>Проведите поезд через разъезд и остановитесь в Горной. В одиночной игре вы ведёте поезд и делаете доклады.</p>
+<div class="actions">
+<button class="primary" id="solo">Играть одному</button>
+<button class="gold" id="invite">Пригласить друга</button>
+<button id="enter">Войти по коду</button>
+</div>
+<p class="note">Вдвоём машинист ведёт поезд, помощник следит за сигналами. Для связи устройств используются PeerJS и WebRTC. Отправляйте приглашение только знакомому.</p>
+<noscript>Для игры включите JavaScript в браузере.</noscript>
+</section>
+<section class="panel" id="waiting" hidden>
+<div class="eyebrow">Вы — машинист</div>
+<h2>Пригласите помощника</h2>
+<p id="waitText">Готовим приглашение…</p>
+<div id="room" hidden>
+<output id="roomCode"></output>
+<input id="inviteURL" readonly aria-label="Ссылка для друга">
+<div class="actions"><button id="copy" class="primary">Скопировать ссылку</button><button id="share" hidden>Поделиться</button></div>
+</div>
+<p class="note">Держите игру открытой. Друг открывает ссылку на своём телефоне и нажимает «Стать помощником». После соединения запустите рейс.</p>
+</section>
+<section class="panel" id="joining" hidden>
+<div class="eyebrow">Место помощника</div>
+<h2>Код от машиниста</h2>
+<p>Сверяйте сигналы и отправьте три разных доклада, чтобы получить бонус.</p>
+<div class="actions">
+<label for="code">12 цифр из приглашения</label>
+<input id="code" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="0000 0000 0000">
+<button id="join" class="primary">Стать помощником</button>
+</div>
+<p class="note">Вход через PeerJS и WebRTC. Подключайтесь к знакомому машинисту. Устройства могут видеть сетевые адреса друг друга.</p>
+</section>
+<section class="panel" id="ready" hidden>
+<div class="eyebrow">Бригада в сборе</div>
+<h2 id="readyTitle">Помощник на связи</h2>
+<p id="readyText"></p>
+<button id="start" class="primary" style="margin-top:15px">Начать рейс</button>
+</section>
+<section class="panel" id="dash" hidden>
+<div class="line"><strong id="role"></strong><div class="controls"><button id="rate">×8</button><button id="pause">Пауза</button></div></div>
+<div class="meter">
+<div><strong id="speed">0</strong><span>км/ч</span></div>
+<div><strong id="target">0</strong><span>Цель игры</span></div>
+<div><strong id="limit">40</strong><span>Лимит</span></div>
+</div>
+<div class="gauge" aria-hidden="true"><b id="velocity"></b><i id="cap"></i></div>
+<div id="driver">
+<button id="auto" aria-pressed="true">Автоведение включено</button>
+<div class="cmd"><button id="slower">− Тормоз</button><button id="zero">Выбег</button><button id="faster">+ Тяга</button></div>
+<div class="row small"><span id="effort">Позиция 0</span><span id="breaches">Превышения 0</span></div>
+</div>
+<div class="callout">
+<div class="row"><span class="eyebrow" id="callTitle">Доклад</span><strong id="calls">0/3</strong></div>
+<p id="message"></p>
+<button id="report" class="gold">Доложить</button>
+<p id="ack" role="status"></p>
+</div>
+<details><summary>Как играть</summary>
+<p>Автоведение помогает пройти рейс за минуту. Нажмите «Тяга» или «Тормоз» для ручного управления. Каждое нажатие меняет позицию на две ступени. «Выбег» ставит её на ноль. Скорость времени переключается кнопкой ×8.</p>
+<p>Следуйте подсказке «Цель игры». Остановитесь у разъезда в зоне 3210–3297 м, пропустите встречный поезд и дождитесь зелёного. Финиш в Горной у 6400 м с допуском 20 м. Игра закончится при пересечении красного.</p>
+<p>За прибытие — 150 очков, за соблюдение лимитов — 50, за точность графика без превышений — ещё 50. Три разных доклада дают 30 очков при прибытии.</p>
+</details>
+</section>
+<section class="panel" id="result" hidden>
+<div class="eyebrow">Итог смены</div>
+<h2 id="summary"></h2>
+<div><strong id="score">0</strong> очков</div>
+<p id="resultText"></p>
+<ol id="breakdown"></ol>
+<div class="actions"><button id="replay" class="primary">Ещё один рейс</button><button id="back">В меню</button></div>
+</section>
+<section class="panel" id="interrupted" hidden>
+<h2>Связь прервалась</h2>
+<p id="lostText"></p>
+<div class="actions"><button id="continueSolo" class="primary">Продолжить одному</button><button id="again">К выбору режима</button></div>
+</section>
+<p id="status" role="status"></p>
+</aside>
+</main>
+<footer><span>Игровая модель. Все расстояния и ситуации условны.</span><a href="index.html#film">К ролику и тренажёру →</a></footer>
+</div>
+<script src="peer.min.js"></script>
+<script src="shift-game.js"></script>
+</body></html>
